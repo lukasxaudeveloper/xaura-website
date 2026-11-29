@@ -15,6 +15,44 @@
     setTimeout(function () { items.forEach(function (el) { el.classList.add("in"); }); }, 4000);
   }
 
+  // App-Tour: das iPhone zeigt den Screen zum Text, der gerade in der Mitte ist
+  var steps = document.querySelectorAll(".step"), imgs = document.querySelectorAll(".tour-img");
+  if ("IntersectionObserver" in window && steps.length) {
+    var so = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var n = e.target.getAttribute("data-step");
+        steps.forEach(function (s) { s.classList.toggle("on", s === e.target); });
+        imgs.forEach(function (im) { im.classList.toggle("on", im.getAttribute("data-step") === n); });
+      });
+    }, { rootMargin: "-45% 0px -45% 0px" });
+    steps.forEach(function (s) { so.observe(s); });
+  }
+
+  // Scroll-Effekte: Fortschrittsbalken, Hero-iPhone kippt, Galerie wandert
+  var bar = document.querySelector(".progress"), hero = document.querySelector(".hero-phone"), drift = document.querySelector("[data-drift]");
+  var ticking = false;
+  function onScroll() {
+    ticking = false;
+    var y = window.scrollY, max = document.documentElement.scrollHeight - window.innerHeight;
+    if (bar) bar.style.setProperty("--p", max > 0 ? (y / max).toFixed(4) : 0);
+    if (reduce) return;
+    if (hero) {
+      var t = Math.min(1, y / 600);
+      hero.style.transform = "perspective(1200px) rotateX(" + (t * 14).toFixed(2) + "deg) rotateY(" + (-t * 10).toFixed(2) + "deg) translateY(" + (t * 40).toFixed(1) + "px) scale(" + (1 - t * 0.06).toFixed(3) + ")";
+      hero.style.opacity = (1 - t * 0.5).toFixed(3);
+    }
+    if (drift) {
+      var r = drift.getBoundingClientRect();
+      var prog = (window.innerHeight - r.top) / (window.innerHeight + r.height);
+      var room = Math.max(0, drift.scrollWidth - window.innerWidth);
+      drift.style.transform = "translateX(" + (-Math.max(0, Math.min(1, prog)) * room).toFixed(1) + "px)";
+    }
+  }
+  window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  window.addEventListener("resize", onScroll);
+  onScroll();
+
   // Goldpartikel
   var c = document.getElementById("gold-dust");
   if (!c || !c.getContext) return;
