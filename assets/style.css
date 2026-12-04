@@ -1,5 +1,5 @@
-@font-face { font-family: "Cinzel"; src: url("fonts/Cinzel.ttf") format("truetype"); font-weight: 400 900; font-display: swap; }
-@font-face { font-family: "Manrope"; src: url("fonts/Manrope.ttf") format("truetype"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Cinzel"; src: url("fonts/Cinzel.woff2") format("woff2"), url("fonts/Cinzel.ttf") format("truetype"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "Manrope"; src: url("fonts/Manrope.woff2") format("woff2"), url("fonts/Manrope.ttf") format("truetype"); font-weight: 200 800; font-display: swap; }
 
 :root {
   --bg: #0B0B0C;
@@ -233,3 +233,12 @@ h2.big { font-size: clamp(30px, 5.5vw, 52px); }
   .level:nth-child(2), .level:nth-child(3) { margin-top: 0; }
   .iphone.sm { --w: 190px; }
 }
+
+/* FAQ */
+.faq-list { margin-top: 24px; border-top: 1px solid var(--line); }
+.faq-list details { border-bottom: 1px solid var(--line); padding: 4px 0; }
+.faq-list summary { cursor: pointer; list-style: none; padding: 16px 32px 16px 0; font-weight: 700; font-size: 17px; position: relative; }
+.faq-list summary::-webkit-details-marker { display: none; }
+.faq-list summary::after { content: "+"; position: absolute; right: 4px; top: 12px; font-size: 24px; color: var(--gold); transition: transform .2s; }
+.faq-list details[open] summary::after { transform: rotate(45deg); }
+.faq-list details p { margin: 0 0 18px; color: var(--muted); max-width: 680px; }

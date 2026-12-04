@@ -1,0 +1,5 @@
+# Zum Launch: Inhalt von robots.txt hiermit ersetzen
+User-agent: *
+Disallow: /confirm/
+
+Sitemap: https://xauraapp.de/sitemap.xml
