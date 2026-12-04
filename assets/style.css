@@ -79,6 +79,8 @@ section h2 { font-size: clamp(24px, 4vw, 34px); margin: 8px 0 28px; }
 .legal h1 { font-size: clamp(28px, 5vw, 40px); margin-bottom: 24px; }
 .legal h2 { font-family: "Manrope", sans-serif; font-size: 19px; font-weight: 800; margin: 32px 0 8px; }
 .legal p, .legal li { color: #D8D4CB; }
+.legal ul { padding-left: 22px; margin: 8px 0; }
+.legal li { margin: 4px 0; }
 .legal .ph { background: rgba(212,175,55,.15); color: var(--gold3); padding: 0 4px; border-radius: 4px; }
 .legal .note { font-size: 14px; color: var(--muted); border: 1px dashed var(--line); border-radius: 10px; padding: 12px 14px; }
 
