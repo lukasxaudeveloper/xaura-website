@@ -1,95 +1,149 @@
-// XAURA: Goldpartikel im Hintergrund und Einblend-Animationen
+// XAURA: Goldpartikel im Hintergrund, Einblenden beim Scrollen, Kopfzeile und Fortschrittsbalken
 (function () {
   var root = document.documentElement;
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.__xaura = true;
+  root.classList.add("js");
+  if (!reduce) root.classList.add("motion");
 
-  // Einblenden beim Scrollen
+  // ---------- Einblenden beim Scrollen ----------
   var items = document.querySelectorAll(".reveal");
-  if (!reduce && "IntersectionObserver" in window && items.length) {
-    root.classList.add("js");
+  if (!reduce && "IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
-    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    }, { threshold: 0.14, rootMargin: "0px 0px -6% 0px" });
     items.forEach(function (el) { io.observe(el); });
-    // Sicherheitsnetz: nach 4 s alles sichtbar
-    setTimeout(function () { items.forEach(function (el) { el.classList.add("in"); }); }, 4000);
+  } else {
+    items.forEach(function (el) { el.classList.add("in"); });
   }
 
-  // App-Tour: das iPhone zeigt den Screen zum Text, der gerade in der Mitte ist
-  var steps = document.querySelectorAll(".step"), imgs = document.querySelectorAll(".tour-img");
-  if ("IntersectionObserver" in window && steps.length) {
-    var so = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        var n = e.target.getAttribute("data-step");
-        steps.forEach(function (s) { s.classList.toggle("on", s === e.target); });
-        imgs.forEach(function (im) { im.classList.toggle("on", im.getAttribute("data-step") === n); });
-      });
-    }, { rootMargin: "-45% 0px -45% 0px" });
-    steps.forEach(function (s) { so.observe(s); });
-  }
-
-  // Scroll-Effekte: Fortschrittsbalken, Hero-iPhone kippt, Galerie wandert
-  var bar = document.querySelector(".progress"), hero = document.querySelector(".hero-phone"), drift = document.querySelector("[data-drift]");
-  var ticking = false;
+  // ---------- Kopfzeile versteckt sich beim Runterscrollen, Fortschrittsbalken ----------
+  var hdr = document.querySelector("header.top"), bar = document.querySelector(".progress");
+  var lastY = window.scrollY, ticking = false;
   function onScroll() {
     ticking = false;
-    var y = window.scrollY, max = document.documentElement.scrollHeight - window.innerHeight;
-    if (bar) bar.style.setProperty("--p", max > 0 ? (y / max).toFixed(4) : 0);
-    if (reduce) return;
-    if (hero) {
-      var t = Math.min(1, y / 600);
-      hero.style.transform = "perspective(1200px) rotateX(" + (t * 14).toFixed(2) + "deg) rotateY(" + (-t * 10).toFixed(2) + "deg) translateY(" + (t * 40).toFixed(1) + "px) scale(" + (1 - t * 0.06).toFixed(3) + ")";
-      hero.style.opacity = (1 - t * 0.5).toFixed(3);
+    var y = window.scrollY, max = root.scrollHeight - window.innerHeight;
+    if (bar) bar.style.setProperty("--p", max > 0 ? Math.min(1, y / max).toFixed(4) : 0);
+    if (hdr && !reduce) {
+      if (y > 160 && y > lastY + 6) hdr.classList.add("hide");
+      else if (y < lastY - 6 || y < 160) hdr.classList.remove("hide");
     }
-    if (drift) {
-      var r = drift.getBoundingClientRect();
-      var prog = (window.innerHeight - r.top) / (window.innerHeight + r.height);
-      var room = Math.max(0, drift.scrollWidth - window.innerWidth);
-      drift.style.transform = "translateX(" + (-Math.max(0, Math.min(1, prog)) * room).toFixed(1) + "px)";
-    }
+    lastY = y;
   }
   window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
-  window.addEventListener("resize", onScroll);
+  // Ein Klick ins Menü zeigt die Kopfzeile nicht ungewollt wieder
   onScroll();
 
-  // Goldpartikel
+  // ---------- Goldpartikel ----------
   var c = document.getElementById("gold-dust");
   if (!c || !c.getContext) return;
-  var ctx = c.getContext("2d"), dpr = Math.min(window.devicePixelRatio || 1, 2), W, H, parts = [];
-  var colors = ["212,175,55", "245,230,184", "138,110,47", "255,244,207"];
+  var ctx = c.getContext("2d");
+  var density = parseFloat(c.getAttribute("data-density") || "1") || 1;
+  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var W = 0, H = 0, parts = [], bursts = [];
+
+  function makeSprite(size, draw) {
+    var s = document.createElement("canvas"); s.width = s.height = size;
+    draw(s.getContext("2d"), size); return s;
+  }
+  function radial(stops) {
+    return makeSprite(64, function (g, n) {
+      var gr = g.createRadialGradient(n / 2, n / 2, 0, n / 2, n / 2, n / 2);
+      stops.forEach(function (st) { gr.addColorStop(st[0], st[1]); });
+      g.fillStyle = gr; g.fillRect(0, 0, n, n);
+    });
+  }
+  var SPR = {
+    gold: radial([[0, "rgba(255,248,226,1)"], [0.12, "rgba(250,230,175,.95)"], [0.3, "rgba(212,175,55,.42)"], [0.62, "rgba(212,175,55,.1)"], [1, "rgba(212,175,55,0)"]]),
+    warm: radial([[0, "rgba(255,236,190,1)"], [0.14, "rgba(232,188,92,.9)"], [0.34, "rgba(176,136,56,.36)"], [1, "rgba(138,110,47,0)"]]),
+    bokeh: makeSprite(128, function (g, n) {
+      var gr = g.createRadialGradient(n / 2, n / 2, 0, n / 2, n / 2, n / 2);
+      gr.addColorStop(0, "rgba(236,200,115,.5)"); gr.addColorStop(0.68, "rgba(212,175,55,.34)");
+      gr.addColorStop(0.86, "rgba(250,232,180,.55)"); gr.addColorStop(0.94, "rgba(212,175,55,.12)"); gr.addColorStop(1, "rgba(212,175,55,0)");
+      g.fillStyle = gr; g.beginPath(); g.arc(n / 2, n / 2, n / 2, 0, 6.2832); g.fill();
+    }),
+    star: makeSprite(96, function (g, n) {
+      g.translate(n / 2, n / 2);
+      var gr = g.createRadialGradient(0, 0, 0, 0, 0, n / 2);
+      gr.addColorStop(0, "rgba(255,251,238,1)"); gr.addColorStop(0.18, "rgba(248,228,172,.55)"); gr.addColorStop(1, "rgba(212,175,55,0)");
+      g.fillStyle = gr; g.beginPath(); g.arc(0, 0, n / 2, 0, 6.2832); g.fill();
+      g.fillStyle = "rgba(255,249,228,.95)";
+      [0, Math.PI / 2].forEach(function (a) {
+        g.save(); g.rotate(a); g.beginPath(); g.moveTo(-n / 2, 0);
+        g.quadraticCurveTo(0, -2.2, n / 2, 0); g.quadraticCurveTo(0, 2.2, -n / 2, 0); g.fill(); g.restore();
+      });
+    })
+  };
+
+  function make(fresh, fromTop) {
+    var t = Math.random(), z = Math.random();
+    var p = { x: Math.random() * W, y: fresh ? Math.random() * H : (fromTop ? -30 : H + 30), z: z,
+      tw: Math.random() * 6.2832, ts: 0.006 + Math.random() * 0.028, vx: (Math.random() - 0.5) * 0.14, ox: 0, oy: 0 };
+    if (t < 0.09) { p.k = "bokeh"; p.r = 9 + z * 24; p.a = 0.05 + Math.random() * 0.11; p.vy = -(0.04 + z * 0.12); }
+    else if (t < 0.19) { p.k = "star"; p.r = 3 + z * 5; p.a = 0.6 + Math.random() * 0.4; p.vy = -(0.08 + z * 0.22); p.ts = 0.018 + Math.random() * 0.03; }
+    else { p.k = Math.random() < 0.62 ? "gold" : "warm"; p.r = 0.5 + z * 1.9; p.a = 0.32 + z * 0.62; p.vy = -(0.07 + z * 0.42); }
+    return p;
+  }
+  function count() { return Math.round(Math.max(40, Math.min(300, (W * H) / 6200 * density))); }
   function size() {
-    W = window.innerWidth; H = window.innerHeight;
-    c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    var n = Math.round(Math.min(110, (W * H) / 14000));
+    var nw = window.innerWidth, nh = window.innerHeight, widthChanged = nw !== W;
+    W = nw; H = nh;
+    c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var n = count();
+    if (widthChanged) { parts = []; }
     while (parts.length < n) parts.push(make(true));
     parts.length = n;
   }
-  function make(anywhere) {
-    return {
-      x: Math.random() * W, y: anywhere ? Math.random() * H : H + 10,
-      r: Math.random() * 1.8 + 0.4, vy: -(Math.random() * 0.35 + 0.08), vx: (Math.random() - 0.5) * 0.15,
-      a: Math.random() * 0.5 + 0.2, tw: Math.random() * Math.PI * 2, ts: Math.random() * 0.03 + 0.008,
-      col: colors[(Math.random() * colors.length) | 0], glow: Math.random() < 0.18
-    };
+
+  var sy = window.scrollY, sv = 0, mx = -1e4, my = -1e4;
+  if (window.matchMedia && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    window.addEventListener("pointermove", function (e) { mx = e.clientX; my = e.clientY; }, { passive: true });
+    document.addEventListener("pointerleave", function () { mx = my = -1e4; });
   }
-  function draw(p) {
-    var alpha = p.a * (0.55 + 0.45 * Math.sin(p.tw));
-    if (p.glow) {
-      var g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 6);
-      g.addColorStop(0, "rgba(" + p.col + "," + alpha * 0.55 + ")"); g.addColorStop(1, "rgba(" + p.col + ",0)");
-      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 6, 0, 6.283); ctx.fill();
+
+  function draw(p, px, py) {
+    var spr, s, a;
+    if (p.k === "star") {
+      var tw = Math.sin(p.tw); if (tw <= 0) return;
+      tw = tw * tw * tw; s = p.r * (2 + 5 * tw); a = p.a * tw; spr = SPR.star;
+    } else if (p.k === "bokeh") {
+      s = p.r * 2; a = p.a * (0.7 + 0.3 * Math.sin(p.tw)); spr = SPR.bokeh;
+    } else {
+      s = p.r * 7.5; a = p.a * (0.55 + 0.45 * Math.sin(p.tw)); spr = SPR[p.k];
     }
-    ctx.fillStyle = "rgba(" + p.col + "," + alpha + ")";
-    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
+    if (a <= 0.004) return;
+    ctx.globalAlpha = a > 1 ? 1 : a;
+    ctx.drawImage(spr, px - s / 2, py - s / 2, s, s);
   }
+
   function frame() {
+    var y = window.scrollY, dy = y - sy; sy = y;
+    if (dy > 80) dy = 80; else if (dy < -80) dy = -80;
+    sv += (dy - sv) * 0.18;
+    ctx.globalCompositeOperation = "source-over";
+    ctx.globalAlpha = 1;
     ctx.clearRect(0, 0, W, H);
+    ctx.globalCompositeOperation = "lighter";
     for (var i = 0; i < parts.length; i++) {
       var p = parts[i];
-      p.y += p.vy; p.x += p.vx + Math.sin(p.tw * 0.5) * 0.08; p.tw += p.ts;
-      if (p.y < -10 || p.x < -10 || p.x > W + 10) parts[i] = p = make(false);
-      draw(p);
+      p.tw += p.ts;
+      p.y += p.vy - sv * (0.12 + p.z * 0.45);
+      p.x += p.vx + Math.sin(p.tw * 0.7) * 0.12 * p.z;
+      var ddx = p.x + p.ox - mx, ddy = p.y + p.oy - my, d2 = ddx * ddx + ddy * ddy;
+      if (d2 < 19600) {
+        var d = Math.sqrt(d2) || 1, f = (1 - d / 140) * 2.2 * (0.4 + p.z);
+        p.ox += ddx / d * f; p.oy += ddy / d * f;
+      }
+      p.ox *= 0.94; p.oy *= 0.94;
+      var px = p.x + p.ox, py = p.y + p.oy;
+      if (py < -60 || py > H + 60 || px < -60 || px > W + 60) { parts[i] = make(false, sv < -1.5); continue; }
+      draw(p, px, py);
+    }
+    for (var j = bursts.length - 1; j >= 0; j--) {
+      var b = bursts[j];
+      b.life--; b.x += b.bx; b.y += b.by; b.bx *= 0.955; b.by = b.by * 0.955 + 0.035; b.tw += b.ts;
+      if (b.life <= 0) { bursts.splice(j, 1); continue; }
+      var keep = b.a; b.a = keep * Math.min(1, b.life / 40); draw(b, b.x, b.y); b.a = keep;
     }
     if (!document.hidden) requestAnimationFrame(frame); else waiting = true;
   }
@@ -97,5 +151,21 @@
   document.addEventListener("visibilitychange", function () { if (!document.hidden && waiting) { waiting = false; requestAnimationFrame(frame); } });
   window.addEventListener("resize", size);
   size();
-  if (reduce) { parts.forEach(draw); } else { requestAnimationFrame(frame); }
+
+  // Goldregen aus einem Punkt (z. B. wenn die Wochenkarte gold wird)
+  window.goldBurst = function (x, y, n) {
+    if (reduce) return;
+    for (var i = 0; i < (n || 60); i++) {
+      var ang = Math.random() * 6.2832, sp = 1.2 + Math.random() * 5.5, star = Math.random() < 0.25;
+      bursts.push({ k: star ? "star" : (Math.random() < 0.6 ? "gold" : "warm"), x: x, y: y, bx: Math.cos(ang) * sp, by: Math.sin(ang) * sp - 1.2,
+        r: star ? 3 + Math.random() * 4 : 0.8 + Math.random() * 2, a: 0.9, z: 1, tw: Math.PI / 2, ts: star ? 0.05 : 0.02, life: 60 + Math.random() * 70 });
+    }
+  };
+
+  if (reduce) {
+    ctx.globalCompositeOperation = "lighter";
+    parts.forEach(function (p) { draw(p, p.x, p.y); });
+  } else {
+    requestAnimationFrame(frame);
+  }
 })();
