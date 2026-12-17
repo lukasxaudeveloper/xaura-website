@@ -29,29 +29,13 @@
     return p.length === 3 ? p[2] + "." + p[1] + "." + p[0] : String(s || "");
   }
 
-  // Wie in der App (ChallengeText.amount): Cent nur, wenn wirklich vorhanden
-  function amount(v, cur) {
-    var n = Number(v);
-    var whole = n === Math.round(n);
-    var t = n.toLocaleString("de-DE", { minimumFractionDigits: whole ? 0 : 2, maximumFractionDigits: 2 });
-    return t + " " + (cur === "USD" ? "$" : "€");
-  }
-
-  function render(c) {
-    var cert = $("cert");
-    $("c-kind").textContent = KINDS[c.kind];
-    $("c-holder").textContent = (c.handle ? "@" : "") + c.holder;
-    $("c-date").textContent = dateText(c.cert_date);
-    $("c-number").textContent = c.number || "–";
-    if (c.kind === "ownChallenge") cert.classList.add("silver");
-    if (c.start_amount != null && c.target_amount != null) {
-      cert.classList.add("has-goal");
-      $("c-start").textContent = amount(c.start_amount, c.currency);
-      $("c-target").textContent = amount(c.target_amount, c.currency);
-      $("c-goalname").textContent = c.kind === "challenge10k" ? "XAURA 10K Challenge" : (c.challenge_name || "Eigene Challenge");
-    }
+  function render(c, id) {
+    var host = $("cert");
+    show("valid");   // erst sichtbar machen, damit die Breite zum Skalieren stimmt
+    if (c.kind === "ownChallenge") host.classList.add("silver");
+    host.setAttribute("aria-label", KINDS[c.kind] + " für " + (c.handle ? "@" : "") + c.holder + ", " + dateText(c.cert_date) + ", Nr. " + (c.number || ""));
+    window.XauraCert.render(host, c, id);
     document.title = "Echtes XAURA Zertifikat · XAURA";
-    show("valid");
   }
 
   function server() {
@@ -76,7 +60,7 @@
       return r.json();
     }).then(function (rows) {
       var c = Array.isArray(rows) ? rows[0] : null;
-      if (c && KINDS[c.kind] && c.holder) render(c); else show("invalid");
+      if (c && KINDS[c.kind] && c.holder) render(c, id); else show("invalid");
     }).catch(function () { show("error"); });
   }
 

@@ -32,7 +32,7 @@
 <link rel="stylesheet" href="/assets/style.css?v=4">
 <style>
 .verify { min-height: 66vh; display: grid; place-items: center; padding-top: 48px; padding-bottom: 72px; }
-.verify .box { width: 100%; max-width: 520px; text-align: center; }
+.verify .box { width: 100%; max-width: 620px; text-align: center; }
 .verify .state { display: none; }
 .verify[data-state="loading"] .s-loading,
 .verify[data-state="valid"] .s-valid,
@@ -48,44 +48,26 @@
 .verify .vtext { color: var(--muted); margin: 0 auto; max-width: 380px; font-size: 15px; }
 .verify .s-invalid .card, .verify .s-error .card { padding: 36px 28px; }
 
-/* Zertifikat */
-.cert { --m1: #8A6E2F; --m2: #D4AF37; --m3: #F5E6B8; --metal: var(--gold);
-  position: relative; margin: 28px auto 0; padding: 30px 26px 26px; border-radius: 18px; text-align: center;
-  background: radial-gradient(120% 80% at 50% 0%, rgba(212,175,55,.10), transparent 60%), linear-gradient(180deg, #121214, #0A0A0B);
-  border: 1px solid rgba(212,175,55,.55); box-shadow: 0 0 0 1px rgba(212,175,55,.10) inset, 0 18px 60px rgba(212,175,55,.16); }
-.cert::before { content: ""; position: absolute; inset: 9px; border-radius: 12px; border: 1px solid rgba(212,175,55,.22); pointer-events: none; }
-.cert.silver { --m1: #8E9096; --m2: #C9CBD0; --m3: #F4F5F7; --metal: linear-gradient(135deg, #8E9096 0%, #F4F5F7 45%, #C9CBD0 62%, #8E9096 100%);
-  border-color: rgba(201,203,208,.55); box-shadow: 0 0 0 1px rgba(201,203,208,.10) inset, 0 18px 60px rgba(201,203,208,.12);
-  background: radial-gradient(120% 80% at 50% 0%, rgba(201,203,208,.08), transparent 60%), linear-gradient(180deg, #121214, #0A0A0B); }
-.cert.silver::before { border-color: rgba(201,203,208,.22); }
-.cert .metal { background: var(--metal); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.cert .kind { font-family: "Cinzel", serif; font-weight: 700; font-size: clamp(18px, 4.6vw, 22px); letter-spacing: .06em; margin: 0; }
-.cert .rule { width: 120px; height: 1px; margin: 16px auto; background: linear-gradient(90deg, transparent, var(--m2), transparent); }
-.cert .for { font-size: 11px; font-weight: 800; letter-spacing: .24em; text-transform: uppercase; color: var(--muted); }
-.cert .holder { font-family: "Cinzel", serif; font-weight: 700; font-size: clamp(26px, 7.2vw, 36px); line-height: 1.2; margin: 6px 0 0; overflow-wrap: anywhere; }
-.cert .goal { display: none; margin: 18px auto 0; max-width: 340px; }
-.cert.has-goal .goal { display: block; }
-.cert .goal-name { font-weight: 700; font-size: 15px; margin-bottom: 10px; overflow-wrap: anywhere; }
-.cert .goal-row { display: flex; align-items: center; justify-content: center; gap: 12px; }
-.cert .amt { flex: 1 1 0; padding: 10px 8px; border-radius: 12px; background: rgba(255,255,255,.03); border: 1px solid var(--line); }
-.cert .amt small { display: block; font-size: 10px; font-weight: 800; letter-spacing: .22em; color: var(--muted); }
-.cert .amt b { display: block; font-size: 17px; font-weight: 800; white-space: nowrap; }
-.cert .arrow { color: var(--m2); font-size: 18px; }
-.cert .meta { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 22px; text-align: left; }
-.cert .meta div { padding: 12px 14px; border-radius: 12px; background: rgba(255,255,255,.03); border: 1px solid var(--line); min-width: 0; }
-.cert .meta small { display: block; font-size: 10px; font-weight: 800; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
-.cert .meta b { display: block; font-size: 15px; font-weight: 700; overflow-wrap: anywhere; }
-.cert .approved { display: inline-flex; align-items: center; gap: 8px; margin-top: 22px; padding: 8px 16px; border-radius: 99px;
-  border: 1px solid var(--m2); font-size: 11px; font-weight: 800; letter-spacing: .24em; color: var(--m3); }
-.cert .approved svg { width: 14px; height: 14px; }
-.verify .note { color: var(--muted); font-size: 13px; margin: 18px auto 0; max-width: 400px; }
-.verify .back { display: inline-block; margin-top: 22px; font-weight: 700; }
-
+/* Zertifikat (1:1 wie in der App, 1080 × 1080 skaliert) */
+.xc-host { position: relative; width: 100%; aspect-ratio: 1 / 1; margin: 28px auto 0; border-radius: 14px; overflow: hidden;
+  border: 1px solid rgba(212,175,55,.4); box-shadow: 0 8px 40px rgba(212,175,55,.25); background: #0B0B0C; }
+.xc-host.silver { border-color: rgba(201,203,208,.4); box-shadow: 0 8px 40px rgba(201,203,208,.18); }
+.xc-stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1080px; transform-origin: 0 0; overflow: hidden; }
+.xc-bg, .xc-svg { position: absolute; left: 0; top: 0; width: 1080px; height: 1080px; }
+.xc-logo { position: absolute; }
+.xc-t, .xc-name, .xc-band, .xc-qr { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; line-height: normal; }
+.xc-name { width: 900px; text-align: center; }
+.xc-name-in { display: inline-block; letter-spacing: 2px; transform-origin: 50% 50%; }
+.xc-band { display: flex; align-items: center; gap: 18px; }
+.xc-box { width: 250px; height: 66px; box-sizing: border-box; border-radius: 12px; background: rgba(20,20,22,.8); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+.xc-box small { font-family: Manrope, sans-serif; font-size: 12px; font-weight: 800; letter-spacing: 4px; line-height: normal; }
+.xc-box b { font-family: Cinzel, serif; font-size: 30px; font-weight: 700; line-height: normal; }
+.xc-qr { width: 200px; height: 200px; box-sizing: border-box; border-radius: 12px; display: grid; place-items: center; }
+.xc-qr svg { display: block; }
 /* Laden */
 .verify .spin { width: 44px; height: 44px; margin: 0 auto 18px; border-radius: 50%; border: 2px solid rgba(212,175,55,.18); border-top-color: var(--gold2); animation: vspin 1s linear infinite; }
 @keyframes vspin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .verify .spin { animation-duration: 3s; } .verify .state { animation: none !important; } }
-@media (max-width: 340px) { .cert { padding: 26px 18px 22px; } .cert .meta { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -108,25 +90,7 @@
       <h1 class="goldtext">Echtes XAURA Zertifikat</h1>
       <p class="vtext">Dieses Zertifikat ist bei XAURA hinterlegt und wurde so ausgestellt.</p>
 
-      <div class="cert" id="cert">
-        <p class="kind metal" id="c-kind"></p>
-        <div class="rule"></div>
-        <div class="for">Ausgestellt für</div>
-        <p class="holder metal" id="c-holder"></p>
-        <div class="goal">
-          <div class="goal-name" id="c-goalname"></div>
-          <div class="goal-row">
-            <div class="amt"><small>START</small><b id="c-start"></b></div>
-            <span class="arrow" aria-hidden="true">→</span>
-            <div class="amt"><small>ZIEL</small><b id="c-target"></b></div>
-          </div>
-        </div>
-        <div class="meta">
-          <div><small>Datum</small><b id="c-date"></b></div>
-          <div><small>Zertifikat-Nr.</small><b id="c-number"></b></div>
-        </div>
-        <div class="approved"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>XAURA APPROVED</div>
-      </div>
+      <div class="xc-host" id="cert" role="img" aria-label="XAURA Zertifikat"></div>
       <p class="note">Stimmen Name und Datum mit dem Zertifikat überein, das dir gezeigt wurde, ist es echt.</p>
       <a class="back" href="/">Was ist XAURA?</a>
     </div>
@@ -152,7 +116,9 @@
     </div>
   </div>
 </main>
-<script src="/z/verify.js?v=1" defer></script>
+<script src="/z/qrcode.js?v=1" defer></script>
+<script src="/z/cert.js?v=1" defer></script>
+<script src="/z/verify.js?v=2" defer></script>
 <footer><div class="wrap">
   <span>© 2026 XAURA</span>
   <nav>
