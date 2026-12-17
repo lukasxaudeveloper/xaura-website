@@ -2,6 +2,10 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
+<script>
+  // Zertifikats-QR-Codes (xauraapp.de/z/<Prüf-ID>) zur Prüfseite weiterleiten
+  (function () { var m = location.pathname.match(/^\/z\/([0-9a-fA-F-]{36})\/?$/); if (m) location.replace("/z/#" + m[1].toLowerCase()); })();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Seite nicht gefunden · XAURA</title>
 <meta name="description" content="Seite nicht gefunden.">

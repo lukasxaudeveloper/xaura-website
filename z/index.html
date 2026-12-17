@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zertifikat prüfen · XAURA</title>
+<meta name="description" content="Prüfe, ob ein XAURA Zertifikat echt ist.">
+<link rel="canonical" href="https://xauraapp.de/z/">
+<meta name="theme-color" content="#0B0B0C">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="/favicon.ico?v=3" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=3">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png?v=3">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=3">
+<meta property="og:title" content="Zertifikat prüfen · XAURA">
+<meta property="og:description" content="Prüfe, ob ein XAURA Zertifikat echt ist.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="XAURA">
+<meta property="og:locale" content="de_DE">
+<meta property="og:url" content="https://xauraapp.de/z/">
+<meta property="og:image" content="https://xauraapp.de/assets/og-image.jpg?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="XAURA: Social Media für Gold-Trader. Drei iPhones mit Community-Chat, Wochenkarte und Journal.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Zertifikat prüfen · XAURA">
+<meta name="twitter:description" content="Prüfe, ob ein XAURA Zertifikat echt ist.">
+<meta name="twitter:image" content="https://xauraapp.de/assets/og-image.jpg?v=2">
+<link rel="preload" href="/assets/fonts/Cinzel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/Manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css?v=4">
+<style>
+.verify { min-height: 66vh; display: grid; place-items: center; padding-top: 48px; padding-bottom: 72px; }
+.verify .box { width: 100%; max-width: 520px; text-align: center; }
+.verify .state { display: none; }
+.verify[data-state="loading"] .s-loading,
+.verify[data-state="valid"] .s-valid,
+.verify[data-state="invalid"] .s-invalid,
+.verify[data-state="error"] .s-error { display: block; animation: vin .6s var(--ease) both; }
+@keyframes vin { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.verify .seal { width: 76px; height: 76px; margin: 0 auto 18px; border-radius: 50%; display: grid; place-items: center;
+  background: radial-gradient(circle at 35% 30%, #24221D, #050505); border: 1.5px solid var(--gold2);
+  box-shadow: 0 0 36px rgba(212,175,55,.22); }
+.verify .seal.bad { border-color: #E07A6A; box-shadow: 0 0 36px rgba(224,122,106,.18); }
+.verify .seal svg { width: 34px; height: 34px; }
+.verify h1 { font-size: clamp(26px, 6vw, 34px); margin: 10px 0 12px; line-height: 1.2; }
+.verify .vtext { color: var(--muted); margin: 0 auto; max-width: 380px; font-size: 15px; }
+.verify .s-invalid .card, .verify .s-error .card { padding: 36px 28px; }
+
+/* Zertifikat */
+.cert { --m1: #8A6E2F; --m2: #D4AF37; --m3: #F5E6B8; --metal: var(--gold);
+  position: relative; margin: 28px auto 0; padding: 30px 26px 26px; border-radius: 18px; text-align: center;
+  background: radial-gradient(120% 80% at 50% 0%, rgba(212,175,55,.10), transparent 60%), linear-gradient(180deg, #121214, #0A0A0B);
+  border: 1px solid rgba(212,175,55,.55); box-shadow: 0 0 0 1px rgba(212,175,55,.10) inset, 0 18px 60px rgba(212,175,55,.16); }
+.cert::before { content: ""; position: absolute; inset: 9px; border-radius: 12px; border: 1px solid rgba(212,175,55,.22); pointer-events: none; }
+.cert.silver { --m1: #8E9096; --m2: #C9CBD0; --m3: #F4F5F7; --metal: linear-gradient(135deg, #8E9096 0%, #F4F5F7 45%, #C9CBD0 62%, #8E9096 100%);
+  border-color: rgba(201,203,208,.55); box-shadow: 0 0 0 1px rgba(201,203,208,.10) inset, 0 18px 60px rgba(201,203,208,.12);
+  background: radial-gradient(120% 80% at 50% 0%, rgba(201,203,208,.08), transparent 60%), linear-gradient(180deg, #121214, #0A0A0B); }
+.cert.silver::before { border-color: rgba(201,203,208,.22); }
+.cert .metal { background: var(--metal); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.cert .kind { font-family: "Cinzel", serif; font-weight: 700; font-size: clamp(18px, 4.6vw, 22px); letter-spacing: .06em; margin: 0; }
+.cert .rule { width: 120px; height: 1px; margin: 16px auto; background: linear-gradient(90deg, transparent, var(--m2), transparent); }
+.cert .for { font-size: 11px; font-weight: 800; letter-spacing: .24em; text-transform: uppercase; color: var(--muted); }
+.cert .holder { font-family: "Cinzel", serif; font-weight: 700; font-size: clamp(26px, 7.2vw, 36px); line-height: 1.2; margin: 6px 0 0; overflow-wrap: anywhere; }
+.cert .goal { display: none; margin: 18px auto 0; max-width: 340px; }
+.cert.has-goal .goal { display: block; }
+.cert .goal-name { font-weight: 700; font-size: 15px; margin-bottom: 10px; overflow-wrap: anywhere; }
+.cert .goal-row { display: flex; align-items: center; justify-content: center; gap: 12px; }
+.cert .amt { flex: 1 1 0; padding: 10px 8px; border-radius: 12px; background: rgba(255,255,255,.03); border: 1px solid var(--line); }
+.cert .amt small { display: block; font-size: 10px; font-weight: 800; letter-spacing: .22em; color: var(--muted); }
+.cert .amt b { display: block; font-size: 17px; font-weight: 800; white-space: nowrap; }
+.cert .arrow { color: var(--m2); font-size: 18px; }
+.cert .meta { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 22px; text-align: left; }
+.cert .meta div { padding: 12px 14px; border-radius: 12px; background: rgba(255,255,255,.03); border: 1px solid var(--line); min-width: 0; }
+.cert .meta small { display: block; font-size: 10px; font-weight: 800; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
+.cert .meta b { display: block; font-size: 15px; font-weight: 700; overflow-wrap: anywhere; }
+.cert .approved { display: inline-flex; align-items: center; gap: 8px; margin-top: 22px; padding: 8px 16px; border-radius: 99px;
+  border: 1px solid var(--m2); font-size: 11px; font-weight: 800; letter-spacing: .24em; color: var(--m3); }
+.cert .approved svg { width: 14px; height: 14px; }
+.verify .note { color: var(--muted); font-size: 13px; margin: 18px auto 0; max-width: 400px; }
+.verify .back { display: inline-block; margin-top: 22px; font-weight: 700; }
+
+/* Laden */
+.verify .spin { width: 44px; height: 44px; margin: 0 auto 18px; border-radius: 50%; border: 2px solid rgba(212,175,55,.18); border-top-color: var(--gold2); animation: vspin 1s linear infinite; }
+@keyframes vspin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .verify .spin { animation-duration: 3s; } .verify .state { animation: none !important; } }
+@media (max-width: 340px) { .cert { padding: 26px 18px 22px; } .cert .meta { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<canvas id="gold-dust" aria-hidden="true"></canvas>
+<header class="top"><div class="wrap">
+  <a class="wordmark" href="/">XAURA</a>
+  <a href="/" aria-label="XAURA Startseite"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="gold1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8A6E2F"/><stop offset=".45" stop-color="#F5E6B8"/><stop offset=".62" stop-color="#D4AF37"/><stop offset="1" stop-color="#8A6E2F"/></linearGradient></defs><polygon points="50,3 97,27 3,27" fill="url(#gold1)"/><text x="50" y="25.6" text-anchor="middle" font-family="Cinzel" font-weight="700" font-size="10.8" letter-spacing="1" fill="#0B0B0C">XAURA</text><rect x="12" y="29" width="76" height="6" fill="url(#gold1)"/><rect x="18" y="37" width="8" height="43" fill="url(#gold1)"/><rect x="16.5" y="35" width="11" height="3" fill="#F5E6B8"/><rect x="34" y="37" width="8" height="43" fill="url(#gold1)"/><rect x="32.5" y="35" width="11" height="3" fill="#F5E6B8"/><rect x="58" y="37" width="8" height="43" fill="url(#gold1)"/><rect x="56.5" y="35" width="11" height="3" fill="#F5E6B8"/><rect x="74" y="37" width="8" height="43" fill="url(#gold1)"/><rect x="72.5" y="35" width="11" height="3" fill="#F5E6B8"/><rect x="10" y="82" width="80" height="6" fill="url(#gold1)"/><rect x="5" y="90" width="90" height="5" fill="url(#gold1)"/></svg></a>
+</div></header>
+<main class="wrap verify" id="verify" data-state="loading" aria-live="polite">
+  <div class="box">
+    <div class="state s-loading">
+      <div class="spin" aria-hidden="true"></div>
+      <div class="eyebrow">Zertifikat prüfen</div>
+      <p class="vtext" style="margin-top:10px">Einen Moment, das Zertifikat wird bei XAURA nachgeschlagen …</p>
+    </div>
+
+    <div class="state s-valid">
+      <div class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <div class="eyebrow">Geprüft</div>
+      <h1 class="goldtext">Echtes XAURA Zertifikat</h1>
+      <p class="vtext">Dieses Zertifikat ist bei XAURA hinterlegt und wurde so ausgestellt.</p>
+
+      <div class="cert" id="cert">
+        <p class="kind metal" id="c-kind"></p>
+        <div class="rule"></div>
+        <div class="for">Ausgestellt für</div>
+        <p class="holder metal" id="c-holder"></p>
+        <div class="goal">
+          <div class="goal-name" id="c-goalname"></div>
+          <div class="goal-row">
+            <div class="amt"><small>START</small><b id="c-start"></b></div>
+            <span class="arrow" aria-hidden="true">→</span>
+            <div class="amt"><small>ZIEL</small><b id="c-target"></b></div>
+          </div>
+        </div>
+        <div class="meta">
+          <div><small>Datum</small><b id="c-date"></b></div>
+          <div><small>Zertifikat-Nr.</small><b id="c-number"></b></div>
+        </div>
+        <div class="approved"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>XAURA APPROVED</div>
+      </div>
+      <p class="note">Stimmen Name und Datum mit dem Zertifikat überein, das dir gezeigt wurde, ist es echt.</p>
+      <a class="back" href="/">Was ist XAURA?</a>
+    </div>
+
+    <div class="state s-invalid">
+      <div class="card hl">
+        <div class="seal bad"><svg viewBox="0 0 24 24" fill="none" stroke="#E07A6A" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></div>
+        <div class="eyebrow">Nicht gefunden</div>
+        <h1 class="goldtext">Kein gültiges Zertifikat</h1>
+        <p class="vtext">Zu diesem QR-Code ist bei XAURA kein Zertifikat hinterlegt. Das Zertifikat ist nicht echt oder der Link ist unvollständig.</p>
+      </div>
+      <a class="back" href="/">Zur Startseite</a>
+    </div>
+
+    <div class="state s-error">
+      <div class="card hl">
+        <div class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v6M12 17h.01"/></svg></div>
+        <div class="eyebrow">Keine Verbindung</div>
+        <h1 class="goldtext">Prüfen hat nicht geklappt</h1>
+        <p class="vtext">Das Zertifikat konnte gerade nicht nachgeschlagen werden. Prüf deine Internetverbindung und versuch es noch einmal.</p>
+        <p style="margin-top:20px"><a class="btn" href="" id="retry">Nochmal prüfen</a></p>
+      </div>
+    </div>
+  </div>
+</main>
+<script src="/z/verify.js?v=1" defer></script>
+<footer><div class="wrap">
+  <span>© 2026 XAURA</span>
+  <nav>
+    <a href="/impressum.html">Impressum</a>
+    <a href="/datenschutz.html">Datenschutz</a>
+    <a href="/nutzungsbedingungen.html">Nutzungsbedingungen</a>
+    <a href="/risikohinweis.html">Risikohinweis</a>
+    <a href="https://instagram.com/xauraapp">Instagram</a>
+    <a href="https://www.tiktok.com/@xauraapp">TikTok</a>
+    <a href="https://www.youtube.com/channel/UC3icbN0PJ4aoKunluyquC9Q">YouTube</a>
+    <a href="https://www.facebook.com/xauraapp">Facebook</a>
+  </nav>
+</div></footer>
+<script src="/assets/site.js?v=4" defer></script>
+</body>
+</html>
