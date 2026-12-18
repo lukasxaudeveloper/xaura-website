@@ -1,2 +1,4 @@
 User-agent: *
-Disallow: /
+Disallow: /confirm/
+
+Sitemap: https://xauraapp.de/sitemap.xml
