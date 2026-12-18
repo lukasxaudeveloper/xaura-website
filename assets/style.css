@@ -508,3 +508,13 @@ html:not(.motion) .cv-q { position: relative; top: auto; padding-top: 70px; }
 .igbar-dot { opacity: .7; }
 @keyframes igflow { to { background-position: 100% 0; } }
 @media (prefers-reduced-motion: reduce) { .igbar, .igbar-track { animation: none; } .igbar-track { width: auto; justify-content: center; } .igbar-track > :not(:first-child) { display: none; } }
+/* Handy: Instagram-Banner bleibt beim Scrollen oben (nur Startseite) */
+@media (max-width: 760px) {
+  .home { --igh: 38px; }
+  .home .igbar { position: sticky; top: 0; }
+  .igbar-track { animation: none; width: auto; justify-content: center; }
+  .igbar-track > :not(:first-child), .igbar-item u { display: none; }
+  .home header.top { top: var(--igh); }
+  html:has(body.home) { scroll-padding-top: calc(76px + 38px); }
+  .home.motion .scrolly > .stage, .motion .home .scrolly > .stage { top: var(--igh); height: calc(100vh - var(--igh)); height: calc(100svh - var(--igh)); }
+}
