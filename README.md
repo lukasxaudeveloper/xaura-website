@@ -9,15 +9,17 @@ Statische Website für xauraapp.de, gehostet über GitHub Pages.
 - `sitemap.xml`, `robots.txt` für Google
 - `assets/style.css` Seitenstil, `assets/phone.css` iPhone-Rahmen und App-Screens
 - `assets/site.js` Goldpartikel, Kopfzeile, Einblenden (alle Seiten); `assets/home.js` Scroll-Szenen der Startseite
-- `assets/` außerdem Logo, Icons, Vorschaubild (`og-image.jpg`), Schriften (Cinzel, Manrope, SIL Open Font License)
+- `assets/` außerdem Logo, Icons, Vorschaubild für geteilte Links (`og-image.jpg`, bei neuem Bild auf allen Seiten `?v=` hochzählen), Schriften (Cinzel, Manrope, SIL Open Font License)
 - `CNAME` eigene Domain
 
 ## Google
 
-Seit 18.12.2026 für Suchmaschinen freigeschaltet (noindex nur noch auf `404.html`, `confirm/`, `z/`).
+Seit 18.12.2026 für Suchmaschinen freigeschaltet: Startseite und Risikohinweis.
+
+Auf `noindex` stehen `404.html`, `confirm/`, `z/` und seit 22.12.2026 auch `impressum.html`, `datenschutz.html` und `nutzungsbedingungen.html` (bewusst, Rechtstexte brauchen keine Suchtreffer). Diese drei bleiben über den Footer erreichbar, stehen nicht in `sitemap.xml` und dürfen in `robots.txt` **nicht** gesperrt werden, sonst sieht Google das `noindex` nicht.
 
 Noch offen:
-1. In der Google Search Console die Domain xauraapp.de bestätigen (DNS-TXT bei checkdomain) und `https://xauraapp.de/sitemap.xml` einreichen. Dasselbe in den Bing Webmaster Tools.
+1. Die Domain ist in der Google Search Console bestätigt (DNS-TXT bei checkdomain, drin lassen), die Sitemap ist eingereicht. Dasselbe fehlt noch in den Bing Webmaster Tools.
 2. Zum App-Start: App-Store-Link in die Buttons und in die strukturierten Daten (`MobileApplication`, Feld `downloadUrl`) eintragen.
 
 Die Website setzt keine Cookies und kein Tracking. Nichts einbauen, was Cookies oder ein Einwilligungs-Banner braucht.
