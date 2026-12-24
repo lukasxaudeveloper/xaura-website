@@ -35,7 +35,7 @@
   font: 600 17px/1 -apple-system, "SF Pro Text", "Helvetica Neue", "Manrope", sans-serif; letter-spacing: -.3px; }
 .sb .t { position: absolute; left: 6px; width: 140px; top: 19px; text-align: center; }
 .sb .ic { position: absolute; right: 4px; width: 142px; top: 18px; display: flex; justify-content: center; align-items: center; gap: 6px; }
-.sb svg { display: block; }
+.sb svg { display: block; fill: currentColor; }
 .hi { position: absolute; bottom: 8px; left: 50%; width: 139px; margin-left: -69.5px; height: 5px; border-radius: 3px; background: rgba(255,255,255,.9); z-index: 36; }
 
 /* ---------- App (Farben aus Theme.swift, dunkel) ---------- */
@@ -378,9 +378,9 @@
     radial-gradient(90% 50% at 85% 85%, rgba(138,110,47,.35), rgba(138,110,47,0) 70%),
     linear-gradient(180deg, #1c170c 0%, #0b0a08 55%, #050505 100%); }
 .ls .wall { position: absolute; left: 50%; top: 300px; width: 300px; height: 300px; margin-left: -150px; opacity: .2; }
-.ls .dt { position: absolute; top: 66px; left: 0; right: 0; text-align: center; font: 600 20px/1 inherit; letter-spacing: -.2px; color: rgba(255,255,255,.92); }
+.ls .dt { position: absolute; top: 66px; left: 0; right: 0; text-align: center; font: 600 20px/1 -apple-system, "SF Pro Display", "Helvetica Neue", "Manrope", sans-serif; letter-spacing: -.2px; color: rgba(255,255,255,.92); }
 .ls .dt span { opacity: .75; font-weight: 600; margin-left: 6px; font-size: 17px; }
-.ls .tm { position: absolute; top: 88px; left: 0; right: 0; text-align: center; font: 700 108px/1 inherit; letter-spacing: -3px;
+.ls .tm { position: absolute; top: 88px; left: 0; right: 0; text-align: center; font: 700 108px/1 -apple-system, "SF Pro Display", "Helvetica Neue", "Manrope", sans-serif; letter-spacing: -3px;
   color: rgba(255,255,255,.9); text-shadow: 0 2px 30px rgba(0,0,0,.25); }
 .ls .wg { position: absolute; top: 222px; left: 50%; width: 170px; margin-left: -85px; padding: 9px 12px; border-radius: 18px; background: rgba(255,255,255,.14);
   -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); font-size: 13px; line-height: 1.25; }
