@@ -16,20 +16,16 @@
   function texts(c) {
     var own = c.kind === "ownChallenge" && c.challenge_name ? c.challenge_name + " Challenge" : null;
     return {
-      eyebrow: { academy: "XAURA ACADEMY", journal: "XAURA JOURNAL", challenge10k: "XAURA 10K CHALLENGE", ownChallenge: own ? own.toUpperCase() : "XAURA CHALLENGE" }[c.kind],
+      eyebrow: { challenge10k: "XAURA 10K CHALLENGE", ownChallenge: own ? own.toUpperCase() : "XAURA CHALLENGE" }[c.kind],
       headline: {
-        academy: "die XAURA Academy erfolgreich abgeschlossen hat.",
-        journal: "100 Trades diszipliniert gejournalt hat.",
         challenge10k: "die XAURA 10K Challenge bestanden hat.",
         ownChallenge: own ? "die " + own + " erfolgreich abgeschlossen hat." : "die eigene Challenge erfolgreich abgeschlossen hat."
       }[c.kind],
       detail: {
-        academy: "Alle 14 Module absolviert: von den Grundlagen über Marktstruktur,\nLiquidität und Sessions bis zur XAURA Goldstrategie und Risk Management.",
-        journal: "Geplant, gehandelt und sauber dokumentiert:\n100 Trades im XAURA Journal.",
         challenge10k: "Jeder Trade mit MetaTrader und TradingView belegt und vom XAURA Founder geprüft.",
         ownChallenge: "Jeder Trade mit MetaTrader und TradingView belegt und vom XAURA Founder geprüft."
       }[c.kind],
-      seal: { academy: "ACADEMY · 2026", journal: "JOURNAL · 2026", challenge10k: "10K · 2026", ownChallenge: "CHALLENGE · 2026" }[c.kind]
+      seal: { challenge10k: "10K · 2026", ownChallenge: "CHALLENGE · 2026" }[c.kind]
     };
   }
 
@@ -47,23 +43,7 @@
   function background(cv, kind, tone) {
     var ctx = cv.getContext("2d"), W = 1080, H = 1080, x, y;
     ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H);
-    if (kind === "academy") {
-      ctx.strokeStyle = rgba(tone, .035); ctx.lineWidth = 1; ctx.beginPath();
-      for (x = -H; x < W; x += 50) { ctx.moveTo(x, H); ctx.lineTo(x + H, 0); }
-      ctx.stroke();
-    } else if (kind === "journal") {
-      var seed = 7n, M = (1n << 64n) - 1n;
-      var rnd = function () { seed = (seed * 6364136223846793005n + 1n) & M; return Number(seed >> 33n) / 4294967295; };
-      var price = 820;
-      for (x = 40; x < W - 20; x += 30) {
-        var open = price, close = price - (rnd() * 60 - 22);
-        var top = Math.min(open, close) - rnd() * 24, bottom = Math.max(open, close) + rnd() * 24;
-        var col = rgba(close < open ? tone : C.muted, .07);
-        ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x + 7, top); ctx.lineTo(x + 7, bottom); ctx.stroke();
-        ctx.fillStyle = col; ctx.fillRect(x, Math.min(open, close), 14, Math.max(4, Math.abs(close - open)));
-        price = close;
-      }
-    } else if (kind === "challenge10k") {
+    if (kind === "challenge10k") {
       ctx.fillStyle = rgba(tone, .045); ctx.font = "700 520px Cinzel"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
       ctx.fillText("10K", W / 2, H * .47);
       ctx.strokeStyle = rgba(tone, .08); ctx.lineWidth = 3; ctx.lineCap = "round"; ctx.setLineDash([2, 12]);
@@ -80,9 +60,6 @@
   // Symbol in der Siegelmitte (wie die SF Symbols der App), Mittelpunkt 0,0
   function icon(kind) {
     var ink = C.ink;
-    if (kind === "academy") return '<path d="M-18 1 L-6 13 L18 -13" fill="none" stroke="' + ink + '" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>';
-    if (kind === "journal") return '<g fill="none" stroke="' + ink + '" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">' +
-      '<path d="M-19 -18 V18 H19"/><path d="M-12 9 L-3 -1 L4 5 L16 -10"/><path d="M8 -10 H16 V-2"/></g>';
     if (kind === "challenge10k") return '<g fill="' + ink + '"><path d="M-13 -18 H13 V-4 C13 6 7 11 0 11 C-7 11 -13 6 -13 -4 Z"/>' +
       '<rect x="-3" y="10" width="6" height="7"/><rect x="-10" y="16" width="20" height="5" rx="1.5"/></g>' +
       '<path d="M-13 -14 H-19 V-9 C-19 -3 -15 0 -11 0 M13 -14 H19 V-9 C19 -3 15 0 11 0" fill="none" stroke="' + ink + '" stroke-width="4"/>';

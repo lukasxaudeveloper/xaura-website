@@ -247,7 +247,8 @@
 .xarea .tx em { display: block; font: 600 10px/1.2 "Manrope"; font-style: normal; color: var(--fa); margin-top: 4px; }
 .xarea .xring .ck { width: 14px; height: 14px; }
 .xarea .xring .lk { width: 12px; height: 14px; color: var(--fa); }
-.xtiles { display: flex; gap: 10px; }
+.xtiles, .xtrow { display: flex; gap: 10px; }
+.xtiles.col { flex-direction: column; }
 .xtile { flex: 1; padding: 14px; border-radius: 16px; display: flex; flex-direction: column; gap: 8px; }
 .xtile.gold { background: var(--gg); color: var(--ink); }
 .xtile.sil { background: linear-gradient(135deg, rgba(201,203,208,.18), var(--sf) 70%); box-shadow: inset 0 0 0 1px rgba(201,203,208,.7); }
@@ -258,6 +259,12 @@
 .xtile.sil p { color: var(--mu); font-weight: 400; }
 .xtile span { font: 800 11px/1.2 "Manrope"; margin-top: auto; }
 .xtile.sil span { color: var(--sil); }
+.xtile.dk { background: var(--sf); box-shadow: inset 0 0 0 1px rgba(138,110,47,.5); }
+.xtile.dk p { color: var(--mu); font-weight: 400; }
+.xtile.dk span { color: var(--g2); }
+.xtile.wide { flex: none; flex-direction: row; align-items: center; gap: 12px; }
+.xtile.wide .tx { flex: 1; }
+.xtile.wide em { font: 800 10px/1 "Manrope"; letter-spacing: 1.2px; padding: 5px 8px; border-radius: 99px; box-shadow: inset 0 0 0 1px rgba(11,11,12,.5); }
 
 /* ---------- Journal ---------- */
 .xjh { flex: none; padding: 14px 14px 0; display: flex; flex-direction: column; gap: 12px; }

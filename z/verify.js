@@ -6,8 +6,6 @@
   "use strict";
   var FALLBACK = { url: "https://kecslipvfhgxyprkitfa.supabase.co", key: "sb_publishable_lJIyGCANW6DB5nSZdnL4zQ_4m-hrS4L" };
   var KINDS = {
-    academy: "XAURA Academy Zertifikat",
-    journal: "XAURA Trader Zertifikat",
     challenge10k: "XAURA 10K Zertifikat",
     ownChallenge: "Challenge Zertifikat"
   };
