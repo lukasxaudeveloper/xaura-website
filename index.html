@@ -33,7 +33,7 @@
 <link rel="preload" href="/assets/fonts/Cinzel.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/Manrope.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(d){d.classList.add("js");if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))d.classList.add("motion");setTimeout(function(){if(!window.__xaura)d.classList.remove("motion")},3500)})(document.documentElement)</script>
-<link rel="stylesheet" href="/assets/style.css?v=7">
+<link rel="stylesheet" href="/assets/style.css?v=8">
 <link rel="stylesheet" href="/assets/phone.css?v=6">
 <script type="application/ld+json">
 [
@@ -263,7 +263,33 @@
     <a href="#faq">FAQ</a>
   </nav>
   <a class="toplogo" href="/" aria-label="XAURA Startseite"><svg aria-hidden="true" viewBox="0 0 100 100"><use href="#temple"/></svg></a>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menü öffnen"><i></i><i></i></button>
 </div></header>
+
+<!-- Menü am Handy und Tablet (dort ist die Leiste oben zu schmal für die Links) -->
+<div class="mnav" id="menu">
+ <nav class="mnav-links" aria-label="Menü">
+  <a href="#community">Community<svg aria-hidden="true"><use href="#i-chev"/></svg></a>
+  <a href="#academy">Academy<svg aria-hidden="true"><use href="#i-chev"/></svg></a>
+  <a href="#journal">Journal<svg aria-hidden="true"><use href="#i-chev"/></svg></a>
+  <a href="#news">News<svg aria-hidden="true"><use href="#i-chev"/></svg></a>
+  <a href="#preise">Preise<svg aria-hidden="true"><use href="#i-chev"/></svg></a>
+  <a href="#faq">FAQ<svg aria-hidden="true"><use href="#i-chev"/></svg></a>
+ </nav>
+ <div class="mnav-end">
+  <!-- LAUNCH: Link zum App Store -->
+  <a class="btn" href="https://instagram.com/xauraapp" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#s-ig"/></svg>Zum Start dabei sein</a>
+  <div class="socials" aria-label="XAURA auf Social Media">
+   <a href="https://instagram.com/xauraapp" aria-label="Instagram"><svg viewBox="0 0 24 24"><use href="#s-ig"/></svg></a>
+   <a href="https://www.tiktok.com/@xauraapp" aria-label="TikTok"><svg viewBox="0 0 24 24"><use href="#s-tt"/></svg></a>
+   <a href="https://www.youtube.com/channel/UC3icbN0PJ4aoKunluyquC9Q" aria-label="YouTube"><svg viewBox="0 0 24 24"><use href="#s-yt"/></svg></a>
+   <a href="https://www.facebook.com/xauraapp" aria-label="Facebook"><svg viewBox="0 0 24 24"><use href="#s-fb"/></svg></a>
+  </div>
+ </div>
+</div>
+
+<!-- Fester Knopf unten am Handy. LAUNCH: Link zum App Store -->
+<div class="dock"><a class="btn" href="https://instagram.com/xauraapp" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#s-ig"/></svg>Zum Start dabei sein</a></div>
 
 <main>
 
@@ -275,7 +301,8 @@
     <h1 class="rise" style="--d:1">Social Media<br><span class="l2 goldtext shimmer">für Gold-Trader.</span></h1>
     <p class="lead rise" style="--d:2">Lerne Gold traden (XAUUSD) in der Academy, führe dein Journal und teile deine Woche mit Leuten, die genau so für Gold brennen wie du. Alles in einer App.</p>
     <div class="btn-row rise" style="--d:3">
-      <a class="btn" href="#start">Kostenlos starten</a>
+      <!-- LAUNCH: Link zum App Store -->
+      <a class="btn" href="https://instagram.com/xauraapp" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#s-ig"/></svg>Zum Start dabei sein</a>
       <a class="btn ghost" href="#community">So sieht's aus</a>
     </div>
     <ul class="hero-points rise" style="--d:4">
@@ -899,11 +926,13 @@
   <div class="cta-box reveal zoom">
     <div class="cta-rays" aria-hidden="true"></div>
     <svg class="cta-logo" aria-hidden="true" viewBox="0 0 100 100"><use href="#temple"/></svg>
-    <h2>Starte <span class="goldtext shimmer">kostenlos.</span></h2>
-    <p>Lade XAURA, leg dein Profil an und fang direkt mit der ersten Lektion an.</p>
+    <!-- LAUNCH: wieder „Starte kostenlos.“ mit Link zum App Store -->
+    <h2>Sei zum Start <span class="goldtext shimmer">dabei.</span></h2>
+    <p>XAURA kommt bald in den App Store. Auf Instagram erfährst du, wann es losgeht. Die Grundlagen lernst du kostenlos.</p>
     <div class="btn-row center">
-      <span class="btn store"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#s-apple"/></svg>Bald im App Store</span>
+      <a class="btn" href="https://instagram.com/xauraapp" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#s-ig"/></svg>Auf Instagram folgen</a>
     </div>
+    <span class="soon"><span class="dot"></span>Bald im App Store für iPhone</span>
     <div class="socials" aria-label="XAURA auf Social Media">
       <a href="https://instagram.com/xauraapp" aria-label="Instagram"><svg viewBox="0 0 24 24"><use href="#s-ig"/></svg></a>
       <a href="https://www.tiktok.com/@xauraapp" aria-label="TikTok"><svg viewBox="0 0 24 24"><use href="#s-tt"/></svg></a>
@@ -934,6 +963,6 @@
   </nav>
 </div></footer>
 <script src="/assets/site.js?v=4" defer></script>
-<script src="/assets/home.js?v=4" defer></script>
+<script src="/assets/home.js?v=5" defer></script>
 </body>
 </html>

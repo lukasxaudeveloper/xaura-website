@@ -34,7 +34,7 @@
       phones.forEach(function (p) { p.style.setProperty("--k", k.toFixed(3), "important"); });
     });
     $$(".split-phone > .phone").forEach(function (ph) {
-      ph.style.setProperty("--k", Math.min(0.7, ph.parentElement.clientWidth / PW).toFixed(3));
+      ph.style.setProperty("--k", Math.min(window.innerWidth <= 760 ? 0.56 : 0.7, ph.parentElement.clientWidth / PW).toFixed(3));
     });
   }
 
@@ -138,7 +138,10 @@
 
   function sceneProgress(s) {
     var r = s.el.getBoundingClientRect(), span = r.height - window.innerHeight;
-    return span > 0 ? clamp(-r.top / span, 0, 1) : (r.top < window.innerHeight / 2 ? 1 : 0);
+    if (span > 8) return clamp(-r.top / span, 0, 1);
+    // Nicht angeheftet (Handy): läuft mit, während der Abschnitt durchs Bild wandert
+    var from = s.type === "conv" ? 0.3 : 0.8;
+    return clamp((window.innerHeight * from - r.top) / (window.innerHeight * 0.5), 0, 1);
   }
   function updateScenes() {
     scenes.forEach(function (s) {
@@ -177,12 +180,65 @@
   }
 
   // ---------- Menü: aktiven Bereich markieren ----------
-  var navLinks = $$(".topnav a").map(function (a) { return { a: a, t: document.getElementById(a.getAttribute("href").slice(1)) }; })
+  var navLinks = $$(".topnav a, .mnav-links a").map(function (a) { return { a: a, t: document.getElementById(a.getAttribute("href").slice(1)) }; })
     .filter(function (n) { return n.t; });
   function nav() {
     var mark = window.innerHeight * 0.4, cur = null;
-    navLinks.forEach(function (n) { if (n.t.getBoundingClientRect().top <= mark) cur = n; });
-    navLinks.forEach(function (n) { n.a.classList.toggle("on", n === cur); });
+    navLinks.forEach(function (n) { if (n.t.getBoundingClientRect().top <= mark) cur = n.t; });
+    navLinks.forEach(function (n) { n.a.classList.toggle("on", n.t === cur); });
+  }
+
+  // ---------- Burger-Menü (Handy und Tablet) ----------
+  var burger = $(".burger"), menu = $("#menu"), header = $("header.top"), menuOpen = false;
+  function setMenu(open, focusBack) {
+    if (!burger || !menu || open === menuOpen) return;
+    menuOpen = open;
+    if (open) menu.style.setProperty("--mt", Math.max(0, header.getBoundingClientRect().bottom).toFixed(0) + "px");
+    root.classList.toggle("menu-open", open);
+    burger.setAttribute("aria-expanded", String(open));
+    burger.setAttribute("aria-label", open ? "Menü schließen" : "Menü öffnen");
+    menu.inert = !open;
+    // Solange das Menü offen ist, sind Banner, Seite und Fußzeile auch für Tastatur und Vorlesen gesperrt
+    [$(".igbar"), $("main"), $("footer")].forEach(function (el) { if (el) el.inert = open; });
+    if (open) menu.scrollTop = 0;
+    dock();
+    if (!open && focusBack) burger.focus({ preventScroll: true });
+  }
+  if (burger && menu) {
+    menu.inert = true;
+    burger.addEventListener("click", function () { setMenu(!menuOpen, true); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && menuOpen) setMenu(false, true); });
+    // Unter dem Menü darf die Seite nicht mitscrollen (Safari am iPhone)
+    [menu, header].forEach(function (el) {
+      el.addEventListener("touchmove", function (e) {
+        if (menuOpen && (el === header || menu.scrollHeight <= menu.clientHeight)) e.preventDefault();
+      }, { passive: false });
+    });
+    $$(".mnav-links a").forEach(function (a) {
+      a.addEventListener("click", function () {
+        // Sofort springen statt durch die ganze Seite zu rasen, das Menü blendet darüber aus
+        root.style.scrollBehavior = "auto";
+        setMenu(false);
+        setTimeout(function () { root.style.scrollBehavior = ""; }, 120);
+      });
+    });
+    $$(".mnav-end a").forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
+    if (window.matchMedia) {
+      var wide = matchMedia("(min-width: 961px)"), close = function () { if (wide.matches) setMenu(false); };
+      if (wide.addEventListener) wide.addEventListener("change", close); else wide.addListener(close);
+    }
+  }
+
+  // ---------- Fester Knopf unten am Handy: erst nach dem Knopf oben, weg beim Knopf ganz unten ----------
+  var dockEl = $(".dock"), heroBtn = $(".hero .btn-row"), startBox = $("#start"), dockOn = null;
+  if (dockEl) dockEl.inert = true;
+  function dock() {
+    if (!dockEl || !heroBtn || !startBox) return;
+    var on = !menuOpen && heroBtn.getBoundingClientRect().bottom < 0 && startBox.getBoundingClientRect().top > window.innerHeight * 0.75;
+    if (on === dockOn) return;
+    dockOn = on;
+    dockEl.classList.toggle("on", on);
+    dockEl.inert = !on;
   }
 
   // ---------- Beim ersten Sehen: Ringe, Balken, Zähler, Kalender ----------
@@ -220,7 +276,7 @@
 
   // ---------- Takt ----------
   var ticking = false;
-  function onScroll() { ticking = false; if (motion) { updateScenes(); hero(); } nav(); }
+  function onScroll() { ticking = false; if (motion) { updateScenes(); hero(); } nav(); dock(); }
   window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   var rt = null;
   window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(function () { fit(); onScroll(); }, 80); });

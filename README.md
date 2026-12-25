@@ -8,7 +8,7 @@ Statische Website für xauraapp.de, gehostet über GitHub Pages.
 - `z/` Prüfseite für Zertifikats-QR-Codes (`/z/<Prüf-ID>` über `404.html`, bleibt noindex)
 - `sitemap.xml`, `robots.txt` für Google
 - `assets/style.css` Seitenstil, `assets/phone.css` iPhone-Rahmen und App-Screens
-- `assets/site.js` Goldpartikel, Kopfzeile, Einblenden (alle Seiten); `assets/home.js` Scroll-Szenen der Startseite
+- `assets/site.js` Goldpartikel, Kopfzeile, Einblenden (alle Seiten); `assets/home.js` Scroll-Szenen, Burger-Menü und fester Knopf am Handy (nur Startseite)
 - `assets/` außerdem Logo, Icons, Vorschaubild für geteilte Links (`og-image.jpg`, bei neuem Bild auf allen Seiten `?v=` hochzählen), Schriften (Cinzel, Manrope, SIL Open Font License)
 - `CNAME` eigene Domain
 
@@ -20,7 +20,7 @@ Auf `noindex` stehen `404.html`, `confirm/`, `z/` und seit 22.12.2026 auch `impr
 
 Noch offen:
 1. Die Domain ist in der Google Search Console bestätigt (DNS-TXT bei checkdomain, drin lassen), die Sitemap ist eingereicht. Dasselbe fehlt noch in den Bing Webmaster Tools.
-2. Zum App-Start: App-Store-Link in die Buttons und in die strukturierten Daten (`MobileApplication`, Feld `downloadUrl`) eintragen.
+2. Zum App-Start: App-Store-Link in die Buttons (im Quelltext mit `LAUNCH` markiert: oben, im Menü, unten am Handy und im letzten Abschnitt) und in die strukturierten Daten (`MobileApplication`, Feld `downloadUrl`) eintragen.
 
 Die Website setzt keine Cookies und kein Tracking. Nichts einbauen, was Cookies oder ein Einwilligungs-Banner braucht.
 
