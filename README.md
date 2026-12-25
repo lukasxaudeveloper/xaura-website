@@ -5,6 +5,7 @@ Statische Website für xauraapp.de, gehostet über GitHub Pages.
 - `index.html` Startseite
 - `impressum.html`, `datenschutz.html`, `nutzungsbedingungen.html`, `risikohinweis.html` Rechtstexte
 - `wissen/` Ratgeber-Artikel „Gold-Wissen“ (Übersicht und je Artikel ein Ordner). Werden gebaut, nicht von Hand ändern. Neue Artikel auch in `sitemap.xml`
+- `gold-rechner/` Rechner für die Lot-Größe, gerechnet wird in `assets/rechner.js` nur im Browser. Seite wird mit `wissen/` gebaut
 - `confirm/` Bestätigungsseite nach der Registrierung (bleibt immer noindex)
 - `z/` Prüfseite für Zertifikats-QR-Codes (`/z/<Prüf-ID>` über `404.html`, bleibt noindex)
 - `sitemap.xml`, `robots.txt` für Google
@@ -15,13 +16,13 @@ Statische Website für xauraapp.de, gehostet über GitHub Pages.
 
 ## Google
 
-Seit 18.12.2026 für Suchmaschinen freigeschaltet: Startseite, Risikohinweis und die Artikel unter `wissen/`.
+Seit 18.12.2026 für Suchmaschinen freigeschaltet: Startseite, Risikohinweis, die Artikel unter `wissen/` und der Gold-Rechner.
 
 Auf `noindex` stehen `404.html`, `confirm/`, `z/` und seit 22.12.2026 auch `impressum.html`, `datenschutz.html` und `nutzungsbedingungen.html` (bewusst, Rechtstexte brauchen keine Suchtreffer). Diese drei bleiben über den Footer erreichbar, stehen nicht in `sitemap.xml` und dürfen in `robots.txt` **nicht** gesperrt werden, sonst sieht Google das `noindex` nicht.
 
 Noch offen:
 1. Die Domain ist in der Google Search Console bestätigt (DNS-TXT bei checkdomain, drin lassen), die Sitemap ist eingereicht. Dasselbe fehlt noch in den Bing Webmaster Tools.
-2. Zum App-Start: App-Store-Link in die Buttons (im Quelltext mit `LAUNCH` markiert: oben, im Menü, unten am Handy und im letzten Abschnitt, dazu der Kasten unter jedem Artikel in `wissen/`) und in die strukturierten Daten (`MobileApplication`, Feld `downloadUrl`) eintragen.
+2. Zum App-Start: App-Store-Link in die Buttons (im Quelltext mit `LAUNCH` markiert: oben, im Menü, unten am Handy und im letzten Abschnitt, dazu der Kasten unter jedem Artikel in `wissen/` und unter dem Gold-Rechner) und in die strukturierten Daten (`MobileApplication`, Feld `downloadUrl`) eintragen.
 
 Die Website setzt keine Cookies und kein Tracking. Nichts einbauen, was Cookies oder ein Einwilligungs-Banner braucht.
 
