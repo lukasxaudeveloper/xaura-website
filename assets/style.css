@@ -608,3 +608,60 @@ html:not(.motion) .cv-q { position: relative; top: auto; padding-top: 70px; }
   .story > .stage, .weekscene > .stage, .acad > .stage, .motion .story > .stage, .motion .weekscene > .stage, .motion .acad > .stage {
     padding-left: max(24px, env(safe-area-inset-left)); padding-right: max(24px, env(safe-area-inset-right)); }
 }
+
+/* ---------- Gold-Wissen (Ratgeber-Seiten, gebaut mit wissen.py) ---------- */
+.kw { padding-top: 32px; }
+.kw h1 { margin: 14px 0 20px; }
+.kw h2 { font-size: 21px; margin: 38px 0 10px; }
+.kw h3 { font-family: "Manrope", sans-serif; font-size: 16.5px; line-height: 1.4; font-weight: 800; margin: 20px 0 4px; }
+.kw h3 + p { margin-top: 0; }
+.kw article a:not(.btn), .kw .risk a { text-decoration: underline; text-underline-offset: 3px; }
+.kw a:focus-visible { outline: 2px solid var(--gold3); outline-offset: 3px; }
+.kw-crumbs { display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px; color: var(--muted); }
+.legal .kw-lead { font-size: 18px; margin: 0 0 26px; }
+.legal .kw-short { margin: 0; padding: 18px 20px; border-radius: 14px; background: rgba(20,20,22,.82); border: 1px solid var(--line); border-left: 3px solid var(--gold2); color: var(--text); font-size: 17px; }
+.kw-table { overflow-x: auto; margin: 16px 0; border: 1px solid var(--line); border-radius: 14px; background: rgba(20,20,22,.82); }
+.kw-table table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.45; }
+.kw-table th, .kw-table td { padding: 12px 14px; text-align: left; vertical-align: top; border-top: 1px solid var(--line); color: #D8D4CB; font-weight: 500; }
+.kw-table thead th, .kw-table thead td { border-top: 0; color: var(--gold3); font-size: 13px; font-weight: 800; }
+.kw-table tbody th { color: var(--text); font-weight: 700; }
+.legal .kw-formel { padding: 16px 18px; border-radius: 14px; background: rgba(20,20,22,.82); border: 1px solid var(--line); color: var(--gold3); font-weight: 800; text-align: center; }
+.kw-fig { margin: 18px 0; padding: 18px; border: 1px solid var(--line); border-radius: 14px; background: rgba(20,20,22,.82); }
+.kw-row { display: grid; grid-template-columns: 78px minmax(0, 1fr) 104px; gap: 12px; align-items: center; margin: 9px 0; font-size: 14px; }
+.kw-row em { font-style: normal; color: var(--muted); text-align: right; white-space: nowrap; }
+.kw-lane { position: relative; height: 14px; border-radius: 7px; background: rgba(255,255,255,.06); }
+.kw-lane i { position: absolute; top: 0; bottom: 0; border-radius: 7px; background: var(--gold); }
+.kw-lane i.off { background: #6E6A62; border-radius: 4px; }
+.kw-axis { margin: 4px 0 0; }
+.kw-axis .kw-lane { background: none; }
+.kw-axis s { position: absolute; transform: translateX(-50%); text-decoration: none; font-size: 12px; color: var(--muted); }
+.legal .kw-stand { font-size: 14px; color: var(--muted); margin-top: 30px; }
+/* Goldener Kasten: Founder-Erfahrung */
+.kw-founder { position: relative; margin: 44px 0 40px; padding: 34px 24px 18px; border-radius: 18px; border: 2px solid transparent;
+  background: radial-gradient(130% 150% at 50% 0%, rgba(212,175,55,.2), rgba(212,175,55,.04) 70%) padding-box, linear-gradient(#16140F, #16140F) padding-box, var(--gold) border-box;
+  box-shadow: 0 18px 50px -24px rgba(212,175,55,.6); }
+.legal .kw-founder-t { position: absolute; top: 0; left: 22px; transform: translateY(-50%); margin: 0; padding: 6px 16px; border-radius: 999px; background: var(--gold); color: var(--bg); font-weight: 800; font-size: 14px; line-height: 1.4; white-space: nowrap; }
+.kw-founder blockquote { margin: 0; }
+.legal .kw-founder blockquote p { margin: 0; color: var(--text); font-size: 17.5px; line-height: 1.65; font-weight: 600; }
+.legal .kw-founder-n { display: flex; align-items: center; gap: 12px; margin: 8px 0 0; color: var(--gold3); font-size: 14px; font-weight: 700; }
+.kw-founder-n i { width: 77px; height: 60px; flex: none; background: var(--gold); -webkit-mask: url("/z/unterschrift.png") center / contain no-repeat; mask: url("/z/unterschrift.png") center / contain no-repeat; }
+.kw-cta { margin: 34px 0; padding: 26px 24px; border-radius: 18px; border: 1px solid var(--line); background: rgba(20,20,22,.82); }
+.kw .kw-cta h2 { font-family: "Cinzel", serif; font-size: 22px; margin: 0 0 8px; }
+.kw-cta p { margin: 0; }
+.kw-cta .btn-row { margin-top: 18px; }
+.kw-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 14px 0; }
+.kw-card { display: block; padding: 18px 20px; border-radius: 16px; border: 1px solid var(--line); background: rgba(20,20,22,.82); transition: border-color .25s ease; }
+.kw-card:hover { text-decoration: none; border-color: rgba(212,175,55,.55); }
+.kw-card b { display: block; color: var(--text); font-size: 17px; line-height: 1.4; }
+.kw-card span { display: block; margin-top: 4px; color: var(--muted); font-size: 14.5px; line-height: 1.5; }
+.kw .risk { margin-top: 34px; }
+@media (max-width: 480px) {
+  .kw-row { grid-template-columns: 68px minmax(0, 1fr); row-gap: 2px; margin: 12px 0; }
+  .kw-row em { grid-column: 2; text-align: left; font-size: 13px; }
+  .kw-axis em { display: none; }
+  .kw-table th, .kw-table td { padding: 10px 9px; font-size: 14px; }
+  .kw-cta .btn { width: 100%; justify-content: center; }
+}
+@media (max-width: 350px) {
+  .kw-table th, .kw-table td { padding: 9px 6px; font-size: 13px; }
+}
