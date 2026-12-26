@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Gold-Rechner: Lot-Größe für XAUUSD berechnen · XAURA</title>
-<meta name="description" content="Lot-Größe für Gold (XAUUSD) berechnen: Kontogröße, Risiko und Abstand zum Stop-Loss eingeben, fertig. Kostenlos und ohne Anmeldung.">
+<title>XAUUSD Lot-Rechner: Lotgröße für Gold berechnen · XAURA</title>
+<meta name="description" content="Kostenloser Lot-Rechner für Gold (XAUUSD): Kontogröße, Risiko und Abstand zum Stop-Loss eingeben und die Lotgröße ablesen. Ohne Anmeldung.">
 <link rel="canonical" href="https://xauraapp.de/gold-rechner/">
 <meta name="theme-color" content="#0B0B0C">
 <meta name="robots" content="index, follow">
@@ -12,8 +12,8 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=3">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png?v=3">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=3">
-<meta property="og:title" content="Gold-Rechner: Lot-Größe für XAUUSD berechnen · XAURA">
-<meta property="og:description" content="Lot-Größe für Gold (XAUUSD) berechnen: Kontogröße, Risiko und Abstand zum Stop-Loss eingeben, fertig. Kostenlos und ohne Anmeldung.">
+<meta property="og:title" content="XAUUSD Lot-Rechner: Lotgröße für Gold berechnen · XAURA">
+<meta property="og:description" content="Kostenloser Lot-Rechner für Gold (XAUUSD): Kontogröße, Risiko und Abstand zum Stop-Loss eingeben und die Lotgröße ablesen. Ohne Anmeldung.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="XAURA">
 <meta property="og:locale" content="de_DE">
@@ -23,8 +23,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="XAURA: Social Media für Gold-Trader. Drei iPhones mit Community-Chat, Wochenkarte und Journal.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Gold-Rechner: Lot-Größe für XAUUSD berechnen · XAURA">
-<meta name="twitter:description" content="Lot-Größe für Gold (XAUUSD) berechnen: Kontogröße, Risiko und Abstand zum Stop-Loss eingeben, fertig. Kostenlos und ohne Anmeldung.">
+<meta name="twitter:title" content="XAUUSD Lot-Rechner: Lotgröße für Gold berechnen · XAURA">
+<meta name="twitter:description" content="Kostenloser Lot-Rechner für Gold (XAUUSD): Kontogröße, Risiko und Abstand zum Stop-Loss eingeben und die Lotgröße ablesen. Ohne Anmeldung.">
 <meta name="twitter:image" content="https://xauraapp.de/assets/og-image.jpg?v=3">
 <link rel="preload" href="/assets/fonts/Cinzel.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/Manrope.woff2" as="font" type="font/woff2" crossorigin>
@@ -36,7 +36,7 @@
   {
    "@type": "WebApplication",
    "name": "Gold-Rechner",
-   "description": "Lot-Größe für Gold (XAUUSD) berechnen: Kontogröße, Risiko und Abstand zum Stop-Loss eingeben, fertig. Kostenlos und ohne Anmeldung.",
+   "description": "Kostenloser Lot-Rechner für Gold (XAUUSD): Kontogröße, Risiko und Abstand zum Stop-Loss eingeben und die Lotgröße ablesen. Ohne Anmeldung.",
    "url": "https://xauraapp.de/gold-rechner/",
    "inLanguage": "de",
    "applicationCategory": "FinanceApplication",
@@ -80,7 +80,7 @@
 <main class="wrap legal kw">
 <nav class="kw-crumbs" aria-label="Du bist hier"><a href="/">XAURA</a><span aria-hidden="true">›</span><span aria-current="page">Gold-Rechner</span></nav>
 <article>
-<h1>Gold-Rechner</h1>
+<h1>Gold-Rechner: Lotgröße für XAUUSD</h1>
 <p class="kw-lead">Wie viel Lot passt zu deinem Risiko? Gib drei Zahlen ein, der Rechner macht den Rest.</p>
 <form class="gr" id="gold-rechner" novalidate>
 <div class="gr-felder">
@@ -117,7 +117,7 @@
 </div>
 </div>
 <div class="gr-ergebnis" role="status">
-<p class="gr-name">Lot-Größe</p>
+<p class="gr-name">Lotgröße</p>
 <p class="gr-zahl" id="gr-zahl">0,05&nbsp;Lot</p>
 <p id="gr-text">Am Stop-Loss verlierst du damit 20,00&nbsp;Dollar. Das sind 1,00&nbsp;% deines Kontos.</p>
 <p class="gr-weg" id="gr-weg">20,00 ÷ (4,00 × 100) = 0,05</p>
@@ -125,19 +125,30 @@
 <noscript><p>Der Rechner braucht JavaScript. Die Formel zum Selbstrechnen steht direkt darunter.</p></noscript>
 <p class="gr-fuss">Am Anfang stehen Beispielzahlen drin, keine Empfehlung. Spread und Kommission sind nicht eingerechnet. Deine Zahlen bleiben auf deinem Gerät.</p>
 </form>
-<h2>So rechnet der Rechner</h2>
+<h2>Lotgröße berechnen: die Formel</h2>
 <p class="kw-formel">Risiko in Dollar ÷ (Abstand zum Stop-Loss × 100) = Lot</p>
 <p>Die 100 steht da, weil 1&nbsp;Lot bei fast allen Brokern 100&nbsp;Unzen Gold sind. Bewegt sich Gold um 1 Dollar, sind das mit 1&nbsp;Lot also 100 Dollar.</p>
 <p>Das Ergebnis wird immer <strong>abgerundet</strong>. Aufgerundet wäre der Verlust am Stop-Loss größer, als du eingestellt hast.</p>
-<h2>Gleiches Risiko, andere Lot-Größe</h2>
+<h2>Gleiches Risiko, andere Lotgröße</h2>
 <p>In diesem Beispiel sind es immer 20 Dollar Risiko. Je weiter der Stop-Loss weg ist, desto kleiner wird das Lot:</p>
 <div class="kw-table"><table>
-<thead><tr><th scope="col">Abstand zum Stop-Loss</th><th scope="col">Lot-Größe</th><th scope="col">Verlust am Stop-Loss</th></tr></thead>
+<thead><tr><th scope="col">Abstand zum Stop-Loss</th><th scope="col">Lotgröße</th><th scope="col">Verlust am Stop-Loss</th></tr></thead>
 <tbody>
 <tr><th scope="row">2 Dollar</th><td>0,10&nbsp;Lot</td><td>20 Dollar</td></tr>
 <tr><th scope="row">4 Dollar</th><td>0,05&nbsp;Lot</td><td>20 Dollar</td></tr>
 <tr><th scope="row">10 Dollar</th><td>0,02&nbsp;Lot</td><td>20 Dollar</td></tr>
 <tr><th scope="row">20 Dollar</th><td>0,01&nbsp;Lot</td><td>20 Dollar</td></tr>
+</tbody></table></div>
+<h2>Lotgröße nach Kontogröße</h2>
+<p>Hier sind es immer 1&nbsp;% Risiko und 5 Dollar Abstand zum Stop-Loss. Das ist ein Beispiel, keine Empfehlung:</p>
+<div class="kw-table"><table>
+<thead><tr><th scope="col">Kontogröße</th><th scope="col">1&nbsp;% Risiko</th><th scope="col">Lotgröße</th></tr></thead>
+<tbody>
+<tr><th scope="row">100 Dollar</th><td>1 Dollar</td><td>unter 0,01&nbsp;Lot</td></tr>
+<tr><th scope="row">500 Dollar</th><td>5 Dollar</td><td>0,01&nbsp;Lot</td></tr>
+<tr><th scope="row">1.000 Dollar</th><td>10 Dollar</td><td>0,02&nbsp;Lot</td></tr>
+<tr><th scope="row">5.000 Dollar</th><td>50 Dollar</td><td>0,10&nbsp;Lot</td></tr>
+<tr><th scope="row">10.000 Dollar</th><td>100 Dollar</td><td>0,20&nbsp;Lot</td></tr>
 </tbody></table></div>
 <h2>Was der Rechner nicht weiß</h2>
 <ul>
@@ -152,7 +163,7 @@
 <p>Dann ist dein Risiko zu klein für diesen Stop-Loss. 0,01&nbsp;Lot ist bei den meisten Brokern die kleinste Größe, und schon damit wäre der Verlust größer als eingestellt.</p>
 <h3>Warum brauche ich bei einem Euro-Konto den Kurs?</h3>
 <p>Gold wird in Dollar gehandelt. Dein Risiko in Euro muss deshalb erst in Dollar umgerechnet werden.</p>
-<p class="kw-stand">Stand: 25. Dezember 2026</p>
+<p class="kw-stand">Stand: 26. Dezember 2026</p>
 </article>
 <aside class="kw-cta">
 <h2>Gold traden lernen, Schritt für Schritt</h2>
@@ -160,7 +171,7 @@
 <!-- LAUNCH: Link zum App Store -->
 <div class="btn-row"><a class="btn" href="https://instagram.com/xauraapp" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5.2" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="17.4" cy="6.6" r="1.25" fill="currentColor"/></svg>Zum Start dabei sein</a><a class="btn ghost" href="/">XAURA ansehen</a></div>
 </aside>
-<section><h2>Weiterlesen</h2><div class="kw-cards"><a class="kw-card" href="/wissen/pips-und-lots-bei-gold/"><b>Pips und Lots bei Gold einfach erklärt</b><span>Was eine Bewegung in Geld bedeutet und wie du die Lot-Größe berechnest.</span></a><a class="kw-card" href="/wissen/wann-wird-gold-gehandelt/"><b>Wann wird Gold gehandelt?</b><span>Alle Zeiten für Deutschland, die Sessions, Feiertage und die Zeitumstellung.</span></a><a class="kw-card" href="/wissen/was-ist-xauusd/"><b>Was ist XAUUSD?</b><span>Was das Kürzel bedeutet, wie man es tradet und was den Goldpreis bewegt.</span></a></div></section>
+<section><h2>Weiterlesen</h2><div class="kw-cards"><a class="kw-card" href="/wissen/pips-und-lots-bei-gold/"><b>Pips und Lots bei Gold einfach erklärt</b><span>Was eine Bewegung in Geld bedeutet und wie du die Lotgröße berechnest.</span></a><a class="kw-card" href="/wissen/wann-wird-gold-gehandelt/"><b>Wann wird Gold gehandelt?</b><span>Alle Zeiten für Deutschland, die Sessions, Feiertage und die Zeitumstellung.</span></a><a class="kw-card" href="/wissen/was-ist-xauusd/"><b>Was ist XAUUSD?</b><span>Was das Kürzel bedeutet, wie man es tradet und was den Goldpreis bewegt.</span></a></div></section>
 <p class="risk"><strong>Risikohinweis:</strong> Der Handel mit Gold (XAUUSD), CFDs und anderen gehebelten Produkten ist mit einem hohen Verlustrisiko verbunden. Inhalte von XAURA dienen ausschließlich der Bildung und sind keine Anlageberatung. <a href="/risikohinweis.html">Mehr lesen</a></p>
 </main>
 <footer><div class="wrap">
