@@ -422,9 +422,11 @@ html:not(.motion) .cv-q { position: relative; top: auto; padding-top: 70px; }
 .cta-box h2 { font-size: clamp(38px, 6.4vw, 76px); margin: 18px 0 14px; }
 .cta-box p { color: var(--muted); font-size: 17px; max-width: 520px; margin: 0 auto 30px; }
 .socials { display: flex; justify-content: center; gap: 14px; margin-top: 32px; }
-.socials a { width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; color: var(--gold3); background: rgba(255,255,255,.04); border: 1px solid rgba(212,175,55,.32); transition: background .3s ease, color .3s ease, transform .3s ease; }
+/* Logos weiß, nicht gold: X erlaubt sein Logo nur in Schwarz oder Weiß */
+.socials a { flex: none; width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: rgba(255,255,255,.04); border: 1px solid rgba(212,175,55,.32); transition: background .3s ease, color .3s ease, transform .3s ease; }
 .socials a:hover { background: var(--gold); color: var(--bg); transform: translateY(-3px); text-decoration: none; }
 .socials svg { width: 22px; height: 22px; }
+.socials svg.voll { width: 18px; height: 18px; }   /* diese Logos füllen ihr Feld ganz aus */
 .cta-box p.slogan { margin: 28px auto 0; font-family: "Cinzel", serif; font-size: 14px; letter-spacing: .14em; color: var(--gold3); }
 .risk-sec { padding: 34px 0 70px; }
 .center-hint { text-align: center; margin-bottom: 18px; }
@@ -529,8 +531,15 @@ html:not(.motion) .cv-q { position: relative; top: auto; padding-top: 70px; }
   footer nav a { padding: 8px 0; }
   .f-legal::after { grid-column: 1 / -1; margin: 14px 0; }
   .f-social { gap: 0 14px; }
+  .socials { gap: 10px; }
+  .socials a { width: 44px; height: 44px; }
+}
+@media (max-width: 345px) {
+  .socials { display: grid; grid-template-columns: repeat(3, 44px); }
 }
 @media (max-width: 380px) {
+  .socials { gap: 8px; }
+  .socials a { width: 40px; height: 40px; }
   .f-social { gap: 0 10px; }
   .cv-chips span { font-size: 12.5px; padding: 9px 12px; }
   .cv-core { width: 104px; height: 104px; margin: -52px 0 0 -52px; }
