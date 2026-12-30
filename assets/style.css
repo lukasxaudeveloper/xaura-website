@@ -137,11 +137,17 @@ p, li, .lead { text-wrap: pretty; }
 .legal .note { font-size: 14px; color: var(--muted); border: 1px dashed var(--line); border-radius: 10px; padding: 12px 14px; }
 
 /* ---------- Fußzeile ---------- */
-footer { border-top: 1px solid var(--line); padding: 32px 0 40px; color: var(--muted); font-size: 14px; background: rgba(11,11,12,.55); }
-footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; align-items: center; }
-footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
-footer nav a { color: var(--muted); }
+/* Seitenfuß: Rechtliches oben, feine goldene Linie, darunter die weiteren Seiten (neue Seiten in .f-pages), Kanäle, © */
+footer { border-top: 1px solid var(--line); padding: 34px 0 40px; color: var(--muted); font-size: 14px; background: rgba(11,11,12,.55); }
+footer .wrap { display: flex; flex-direction: column; align-items: center; text-align: center; }
+footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 32px; }
+footer nav a { color: var(--muted); padding: 6px 0; }
 footer nav a:hover { color: var(--gold2); }
+.f-legal::after { content: ""; flex: 0 0 100%; height: 1px; margin: 18px 0; background: linear-gradient(90deg, transparent, var(--gold1) 18%, var(--gold2) 50%, var(--gold1) 82%, transparent); }
+.f-legal { width: 100%; max-width: 720px; }
+.f-pages a { color: var(--gold3); font-weight: 600; }
+.f-social { margin-top: 20px; font-size: 13px; gap: 4px 20px; }
+footer .wrap > span { margin-top: 12px; font-size: 13px; }
 
 /* ---------- FAQ ---------- */
 .faq-list { margin-top: 28px; border-top: 1px solid var(--line); }
@@ -514,7 +520,11 @@ html:not(.motion) .cv-q { position: relative; top: auto; padding-top: 70px; }
   .plan2 { padding: 28px 20px 26px; }
   .ribbon { top: 18px; right: 16px; }
   .cta-box { border-radius: 26px; padding-left: 18px; padding-right: 18px; }
-  footer .wrap { flex-direction: column; align-items: flex-start; }
+  /* Zwei gleich breite Spalten, damit nichts wild umbricht */
+  .f-legal, .f-pages { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; width: 100%; }
+  footer nav a { padding: 8px 0; }
+  .f-legal::after { grid-column: 1 / -1; margin: 14px 0; }
+  .f-social { gap: 0 14px; }
 }
 @media (max-width: 380px) {
   .cv-chips span { font-size: 12.5px; padding: 9px 12px; }

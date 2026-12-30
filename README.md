@@ -20,6 +20,8 @@ Seit 18.12.2026 für Suchmaschinen freigeschaltet: Startseite, Risikohinweis, di
 
 Auf `noindex` stehen `404.html`, `confirm/`, `z/` und seit 22.12.2026 auch `impressum.html`, `datenschutz.html` und `nutzungsbedingungen.html` (bewusst, Rechtstexte brauchen keine Suchtreffer). Diese drei bleiben über den Footer erreichbar, stehen nicht in `sitemap.xml` und dürfen in `robots.txt` **nicht** gesperrt werden, sonst sieht Google das `noindex` nicht.
 
+Der Seitenfuß ist auf allen 13 Seiten gleich: oben die vier Rechtsseiten, dann eine goldene Linie, darunter die weiteren Seiten (`.f-pages`), die Kanäle und ©. Neue Seiten kommen in `.f-pages`, auf jeder Seite.
+
 Noch offen:
 1. Die Domain ist in der Google Search Console bestätigt (DNS-TXT bei checkdomain, drin lassen), die Sitemap ist eingereicht. Dasselbe fehlt noch in den Bing Webmaster Tools.
 2. Zum App-Start: App-Store-Link in die Buttons (im Quelltext mit `LAUNCH` markiert: oben, im Menü, unten am Handy und im letzten Abschnitt, dazu der Kasten unter jedem Artikel in `wissen/` und unter dem Gold-Rechner) und in die strukturierten Daten (`MobileApplication`, Feld `downloadUrl`) eintragen.
