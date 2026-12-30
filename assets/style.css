@@ -146,8 +146,12 @@ footer nav a:hover { color: var(--gold2); }
 .f-legal::after { content: ""; flex: 0 0 100%; height: 1px; margin: 18px 0; background: linear-gradient(90deg, transparent, var(--gold1) 18%, var(--gold2) 50%, var(--gold1) 82%, transparent); }
 .f-legal { width: 100%; max-width: 720px; }
 .f-pages a { color: var(--gold3); font-weight: 600; }
-.f-social { margin-top: 20px; font-size: 13px; gap: 4px 20px; }
-footer .wrap > span { margin-top: 12px; font-size: 13px; }
+/* Linie mit Wort in der Mitte, läuft wie die obere nach außen aus */
+.f-sep { display: flex; align-items: center; gap: 16px; width: 100%; max-width: 720px; margin: 16px 0 12px; color: var(--gold2); font-size: 13px; font-weight: 600; letter-spacing: .06em; }
+.f-sep::before, .f-sep::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--gold1) 40%, var(--gold2)); }
+.f-sep::after { transform: scaleX(-1); }
+.f-social { font-size: 13px; gap: 4px 20px; }
+.f-copy { margin-top: 12px; font-size: 13px; }
 
 /* ---------- FAQ ---------- */
 .faq-list { margin-top: 28px; border-top: 1px solid var(--line); }

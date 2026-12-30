@@ -6,6 +6,10 @@
   root.classList.add("js");
   if (!reduce) root.classList.add("motion");
 
+  // ---------- Jahr im Seitenfuß: im HTML steht das Jahr vom Bauen, hier kommt das aktuelle (nie ein früheres, falls die Uhr falsch geht) ----------
+  var jahr = document.getElementById("jahr"), jetzt = new Date().getFullYear();
+  if (jahr && jetzt > +jahr.textContent) jahr.textContent = jetzt;
+
   // ---------- Einblenden beim Scrollen ----------
   var items = document.querySelectorAll(".reveal");
   if (!reduce && "IntersectionObserver" in window) {
